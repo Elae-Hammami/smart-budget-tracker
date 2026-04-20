@@ -1,0 +1,226 @@
+/* Variables de couleurs */
+:root {
+  --primary: #2c3e50;
+  --secondary: #3498db;
+  --success: #27ae60;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --light: #ecf0f1;
+  --dark: #2c3e50;
+  --gray: #7f8c8d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+  min-height: 100vh;
+}
+
+/* Navbar moderne */
+.navbar-modern {
+  background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 1rem 0;
+}
+
+.navbar-modern .navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, #3498db 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.navbar-modern .nav-link {
+  font-weight: 500;
+  margin: 0 0.5rem;
+  transition: all 0.3s ease;
+  color: rgba(255,255,255,0.8) !important;
+}
+
+.navbar-modern .nav-link:hover {
+  color: #3498db !important;
+  transform: translateY(-2px);
+}
+
+/* Cartes modernes */
+.card-modern {
+  background: white;
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.card-modern:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.card-header-modern {
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+  border-bottom: 2px solid #3498db;
+  padding: 1.25rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* Boutons */
+.btn-modern {
+  border-radius: 50px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary-modern {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+}
+
+.btn-primary-modern:hover {
+  background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(52,152,219,0.3);
+}
+
+.btn-danger-modern {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+/* Formulaires */
+.form-modern {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-modern input, .form-modern select, .form-modern textarea {
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-modern input:focus, .form-modern select:focus, .form-modern textarea:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+  outline: none;
+}
+
+/* Cartes de statistiques */
+.stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  border-left: 5px solid;
+}
+
+.stat-card.revenus { border-left-color: #27ae60; }
+.stat-card.depenses { border-left-color: #e74c3c; }
+.stat-card.solde { border-left-color: #3498db; }
+
+.stat-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0;
+}
+
+.stat-card p {
+  color: var(--gray);
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+/* Liste des transactions */
+.transaction-item {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.transaction-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  border-color: #3498db;
+}
+
+/* Badges */
+.badge-modern {
+  padding: 0.4rem 0.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.badge-revenu { background: #d4edda; color: #155724; }
+.badge-depense { background: #f8d7da; color: #721c24; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stat-card h3 { font-size: 1.5rem; }
+  .card-modern { margin-bottom: 1rem; }
+}
+.progress-bar-container {
+  background-color: #ecf0f1;
+  border-radius: 20px;
+  height: 10px;
+  position: relative;
+  margin: 10px 0;
+}
+.progress-bar-fill {
+  border-radius: 20px;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+.progress-percentage {
+  position: absolute;
+  right: 0;
+  top: -18px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 100;
+}
+.floating-btn:hover {
+  transform: scale(1.05);
+}

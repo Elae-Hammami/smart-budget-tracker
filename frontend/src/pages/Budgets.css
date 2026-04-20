@@ -1,0 +1,623 @@
+/* src/pages/Budgets.css */
+
+.budgets-page {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Résumé */
+.summary-cards {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 24px;
+  padding: 1.2rem 1.5rem;
+  flex: 1;
+  min-width: 150px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+.summary-card span {
+  font-size: 1rem;
+  color: #7f8c8d;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.summary-card strong {
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+}
+.summary-card small {
+  font-size: 0.7rem;
+  color: #95a5a6;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* Grille des cartes budget */
+.budgets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+/* Carte individuelle */
+.budget-card {
+  background: white;
+  border-radius: 28px;
+  padding: 1.3rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+.budget-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 32px rgba(0,0,0,0.1);
+}
+.budget-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.category-icon {
+  font-size: 2rem;
+}
+.budget-card-header h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Boutons d'action sur les cartes */
+.edit-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-left: 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.edit-btn:hover,
+.delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.budget-amounts {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+.budget-amounts strong {
+  font-weight: 700;
+}
+.text-success {
+  color: #27ae60;
+}
+.text-danger {
+  color: #e74c3c;
+}
+.alert-message {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.3rem 0;
+  border-radius: 40px;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+/* Dépense rapide sur la carte */
+.quick-expense {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+.quick-expense input {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  transition: border 0.2s;
+}
+.quick-expense input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+.quick-expense button {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.quick-expense button:hover:not(:disabled) {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+.quick-expense button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Barre de progression */
+.progress-bar-container {
+  background-color: #ecf0f1;
+  border-radius: 30px;
+  height: 10px;
+  position: relative;
+  margin: 12px 0 8px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  border-radius: 30px;
+  height: 100%;
+  transition: width 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+.progress-percentage {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Graphique */
+.chart-container {
+  background: white;
+  border-radius: 28px;
+  padding: 1rem;
+  margin: 2rem 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+.chart-container h4 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.empty-chart {
+  text-align: center;
+  padding: 2rem;
+  color: #7f8c8d;
+}
+
+/* Sélecteur de mois */
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 60px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.month-selector button {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 40px;
+  transition: background 0.2s;
+}
+.month-selector button:hover {
+  background: #ecf0f1;
+}
+.month-selector input {
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  background: transparent;
+  outline: none;
+  text-align: center;
+}
+
+/* ========== MODAL (global) ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-container {
+  position: relative;
+  background: white;
+  border-radius: 32px;
+  width: 90%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.8rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #7f8c8d;
+  transition: color 0.2s, background 0.2s;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  z-index: 10;
+}
+.modal-close:hover {
+  color: #e74c3c;
+  background: #fef2f2;
+}
+
+/* Messages d'erreur/succès dans les modals */
+.modal-error,
+.modal-success {
+  padding: 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.modal-error {
+  background: #fee2e2;
+  color: #e74c3c;
+}
+.modal-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* Formulaires dans le modal */
+.modal-container .form-group {
+  margin-bottom: 1.2rem;
+}
+.modal-container label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #2c3e50;
+}
+.modal-container input,
+.modal-container select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: white;
+}
+.modal-container input:focus,
+.modal-container select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Boutons principaux et secondaires */
+.btn-primary {
+  background: linear-gradient(135deg, #3498db, #2c3e50);
+  border: none;
+  padding: 0.8rem;
+  border-radius: 40px;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.1s, box-shadow 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.8rem;
+  border-radius: 40px;
+  color: #1e293b;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+/* Séparateur */
+.modal-divider {
+  margin: 1.8rem 0;
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, #e2e8f0, transparent);
+}
+
+/* Lien ajout catégorie */
+.link-btn {
+  background: none;
+  border: none;
+  color: #3498db;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0;
+  font-weight: 500;
+}
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.inline-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+.inline-group input {
+  flex: 1;
+}
+.inline-group button {
+  padding: 0.5rem 1rem;
+  border-radius: 40px;
+  border: none;
+  background: #e2e8f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.inline-group button:hover {
+  background: #cbd5e1;
+}
+
+/* ===== MODAL AJOUT BUDGET ===== */
+.add-budget-modal {
+  background: white;
+  border-radius: 32px;
+  padding: 1.8rem;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: scaleIn 0.2s ease-out;
+}
+.add-budget-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.add-budget-header i {
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #3498db, #2c3e50);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.add-budget-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.add-budget-modal .form-group {
+  margin-bottom: 1.2rem;
+}
+.add-budget-modal label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #2c3e50;
+}
+.add-budget-modal input,
+.add-budget-modal select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: white;
+}
+.add-budget-modal input:focus,
+.add-budget-modal select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+.category-select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.add-budget-modal .link-btn {
+  background: none;
+  border: none;
+  color: #3498db;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0;
+  text-align: left;
+  font-weight: 500;
+}
+.add-budget-modal .link-btn:hover {
+  text-decoration: underline;
+}
+.add-budget-modal .inline-group {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.add-budget-modal .inline-group input {
+  flex: 1;
+}
+.add-budget-modal .inline-group button {
+  padding: 0.5rem 1rem;
+  border-radius: 40px;
+  border: none;
+  background: #e2e8f0;
+  cursor: pointer;
+}
+.add-budget-modal .btn-primary {
+  margin-top: 0.5rem;
+}
+
+/* Bouton flottant */
+.floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  box-shadow: 0 6px 14px rgba(52,152,219,0.4);
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.floating-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 20px rgba(52,152,219,0.5);
+}
+
+/* État vide */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 32px;
+  margin: 2rem 0;
+  color: #7f8c8d;
+}
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .budgets-page {
+    padding: 1rem;
+  }
+  .budgets-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-card strong {
+    font-size: 1.5rem;
+  }
+  .floating-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+  .modal-container {
+    padding: 1.2rem;
+    width: 95%;
+  }
+  .add-budget-modal {
+    padding: 1.2rem;
+  }
+  .add-budget-header h3 {
+    font-size: 1.3rem;
+  }
+}
